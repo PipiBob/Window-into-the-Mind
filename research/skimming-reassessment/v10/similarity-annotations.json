@@ -1,0 +1,1210 @@
+{
+  "id": "similarity",
+  "shortTitle": "Similarity and Relationship Satisfaction",
+  "opening": [
+    "gap"
+  ],
+  "route": [
+    {
+      "id": "gap",
+      "title": "Whose perception of similarity matters?",
+      "context": [
+        "extension"
+      ]
+    },
+    {
+      "id": "concepts",
+      "title": "Feeling similar and feeling able to predict a partner",
+      "context": [
+        "hypothesis",
+        "measures"
+      ]
+    },
+    {
+      "id": "design",
+      "title": "Why study individuals and then couples?",
+      "context": [
+        "pairing"
+      ]
+    },
+    {
+      "id": "hypothesis",
+      "title": "Study 1 · Could confidence explain the link to satisfaction?",
+      "context": [
+        "study-one"
+      ]
+    },
+    {
+      "id": "measures",
+      "title": "Study 1 · Who answered the survey and what did they rate?",
+      "context": [
+        "study-one"
+      ]
+    },
+    {
+      "id": "study-one",
+      "title": "Study 1 · Greater confidence accounted for part of the association",
+      "context": [
+        "hypothesis"
+      ]
+    },
+    {
+      "id": "extension",
+      "title": "Study 2 · Could one person’s perceptions predict the other’s satisfaction?",
+      "context": [
+        "pair-results"
+      ]
+    },
+    {
+      "id": "pairing",
+      "title": "Study 2 · Matching the partners’ survey responses",
+      "context": [
+        "design"
+      ]
+    },
+    {
+      "id": "pair-results",
+      "title": "Study 2 · Which links extended to the other partner?",
+      "context": [
+        "extension",
+        "boundary"
+      ],
+      "visual": [
+        {
+          "label": "Table 4 · The four indirect paths",
+          "page": 8,
+          "box": [
+            0.5073276933724861,
+            0.4831523003417855,
+            0.9289808424999497,
+            0.7196157277577387
+          ],
+          "note": "PGS = perceived general similarity, AC = attributional confidence, RS = relationship satisfaction. The first and last rows show the paths through the reporting person’s confidence (β = .20 and .09). The middle two rows use the other person’s confidence and their intervals include zero."
+        }
+      ]
+    },
+    {
+      "id": "boundary",
+      "title": "Which couples and which conclusions do these findings cover?",
+      "context": [
+        "pair-results"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "gap",
+      "role": "objective",
+      "label": "Whose perception of similarity matters?",
+      "anchors": [
+        {
+          "page": 1,
+          "text": "Even though many studies have examined the link between individuals’ perceived general similarity to their romantic partners and their own relationship satisfaction, there are not many studies focusing on the impact of perceived general similarity reported by the partner.",
+          "boxes": [
+            [
+              0.353926694,
+              0.301440161,
+              0.912355806,
+              0.312167392
+            ],
+            [
+              0.353173566,
+              0.320730829,
+              0.912506426,
+              0.33113711
+            ],
+            [
+              0.35330914,
+              0.339826617,
+              0.911983715,
+              0.35035897
+            ],
+            [
+              0.353761001,
+              0.358933835,
+              0.449443105,
+              0.369340156
+            ]
+          ]
+        }
+      ],
+      "related_to": [
+        "extension"
+      ]
+    },
+    {
+      "id": "concepts",
+      "role": "objective",
+      "label": "Feeling similar and feeling able to predict a partner",
+      "anchors": [
+        {
+          "page": 2,
+          "text": "Perceived similarity refers to the extent to which one believes oneself similar to another, irrespective of actual similarity (Montoya et al., 2008; Sprecher, 2014).",
+          "boxes": [
+            [
+              0.077765774,
+              0.278116874,
+              0.483624222,
+              0.287366911
+            ],
+            [
+              0.07688211,
+              0.294272785,
+              0.483753823,
+              0.303920147
+            ],
+            [
+              0.077163274,
+              0.31082602,
+              0.211740626,
+              0.320473382
+            ]
+          ]
+        },
+        {
+          "page": 3,
+          "text": "People with high attributional confidence deem the information about others adequate to explain others’ recent behaviours and predict others’ behaviour in the future (Anderson & Emmers-Sommer, 2006).",
+          "boxes": [
+            [
+              0.233781455,
+              0.145684514,
+              0.483739314,
+              0.155046579
+            ],
+            [
+              0.076949077,
+              0.162064558,
+              0.483975959,
+              0.171487786
+            ],
+            [
+              0.077484636,
+              0.17839366,
+              0.484254438,
+              0.188041022
+            ],
+            [
+              0.077631911,
+              0.194946896,
+              0.22193095,
+              0.204339542
+            ]
+          ]
+        },
+        {
+          "page": 3,
+          "text": "Given that similarity can reduce uncertainty in a relationship (Berger & Calabrese, 1974), the present study hypothesizes that perceived general similarity would positively predict attributional confidence.",
+          "boxes": [
+            [
+              0.365112096,
+              0.576080655,
+              0.484195943,
+              0.585330653
+            ],
+            [
+              0.076966482,
+              0.592236605,
+              0.483775303,
+              0.601995956
+            ],
+            [
+              0.076766992,
+              0.609187127,
+              0.483298988,
+              0.618549192
+            ],
+            [
+              0.077449826,
+              0.625740362,
+              0.323243525,
+              0.63499036
+            ]
+          ]
+        }
+      ],
+      "related_to": [
+        "hypothesis",
+        "measures"
+      ]
+    },
+    {
+      "id": "design",
+      "role": "method",
+      "label": "Why study individuals and then couples?",
+      "anchors": [
+        {
+          "page": 3,
+          "text": "Study 1 recruited 395 individuals to provide initial evidence of the links among perceived general similarity, attributional confidence and relationship satisfaction. Study 2 recruited 227 couples, which complemented Study 1 by using a dyadic approach that captured the actor and partner effects.",
+          "boxes": [
+            [
+              0.82180502,
+              0.311224204,
+              0.922103984,
+              0.320474241
+            ],
+            [
+              0.51600497,
+              0.327777439,
+              0.922109418,
+              0.337139504
+            ],
+            [
+              0.515616679,
+              0.344330597,
+              0.922441726,
+              0.353692701
+            ],
+            [
+              0.515576537,
+              0.360883872,
+              0.923018779,
+              0.37013387
+            ],
+            [
+              0.516098684,
+              0.377437107,
+              0.922551538,
+              0.386799172
+            ]
+          ]
+        },
+        {
+          "page": 3,
+          "text": "Previous studies have suggested that couple-level similarity may have greater impacts during earlier stages of relationships, compared with the later steady stage (Luo, 2009; Watson et al., 2004). Therefore, the present studies recruited unmarried dating couples to examine the role of similarity in the early stages of romantic relationships.",
+          "boxes": [
+            [
+              0.51658069,
+              0.394002552,
+              0.922556973,
+              0.403364617
+            ],
+            [
+              0.515616679,
+              0.410555788,
+              0.92226373,
+              0.419917853
+            ],
+            [
+              0.515576537,
+              0.426711698,
+              0.922595627,
+              0.43647105
+            ],
+            [
+              0.516260737,
+              0.44366222,
+              0.922542208,
+              0.453024285
+            ],
+            [
+              0.515765351,
+              0.460215456,
+              0.842256928,
+              0.469577521
+            ]
+          ]
+        }
+      ],
+      "related_to": [
+        "pairing"
+      ]
+    },
+    {
+      "id": "hypothesis",
+      "role": "objective",
+      "label": "Study 1 · Could confidence explain the link to satisfaction?",
+      "anchors": [
+        {
+          "page": 3,
+          "text": "H 4. Attributional confidence would mediate the relationship between perceived general similarity and relationship satisfaction.",
+          "boxes": [
+            [
+              0.516260737,
+              0.824408894,
+              0.922642587,
+              0.833658892
+            ],
+            [
+              0.515470775,
+              0.84096212,
+              0.822188081,
+              0.850313994
+            ]
+          ]
+        }
+      ],
+      "related_to": [
+        "study-one"
+      ]
+    },
+    {
+      "id": "measures",
+      "role": "method",
+      "label": "Study 1 · Who answered the survey and what did they rate?",
+      "anchors": [
+        {
+          "page": 4,
+          "text": "Only people who were able to read Chinese and were currently in an unmarried opposite-gender relationship were included in the study. Participants provided informed consent prior to starting the online survey.",
+          "boxes": [
+            [
+              0.413542594,
+              0.376929548,
+              0.483750131,
+              0.386179546
+            ],
+            [
+              0.07655953,
+              0.393482745,
+              0.48329622,
+              0.402732743
+            ],
+            [
+              0.076947808,
+              0.410035981,
+              0.483747414,
+              0.419398046
+            ],
+            [
+              0.0774432,
+              0.426589216,
+              0.455824473,
+              0.435951282
+            ]
+          ]
+        },
+        {
+          "page": 4,
+          "text": "Perceived general similarity to the partner was evaluated via a 5-item measure developed by Parks and Adelman (1983).",
+          "boxes": [
+            [
+              0.234934331,
+              0.559035268,
+              0.483988212,
+              0.568397334
+            ],
+            [
+              0.076560876,
+              0.575588465,
+              0.483644369,
+              0.584838463
+            ],
+            [
+              0.077444546,
+              0.591744415,
+              0.146807157,
+              0.601137022
+            ]
+          ]
+        },
+        {
+          "page": 4,
+          "text": "‘The two of us have a similar outlook on life’",
+          "boxes": [
+            [
+              0.198411064,
+              0.691181337,
+              0.453953101,
+              0.699045866
+            ]
+          ]
+        },
+        {
+          "page": 4,
+          "text": "The CL7 only assesses proactive attributions (confidence in predicting the behaviour of the partner) and does not measure retroactive attributions (explanations regarding the past events in the relationship).",
+          "boxes": [
+            [
+              0.076656244,
+              0.773839486,
+              0.484125401,
+              0.783598856
+            ],
+            [
+              0.076763358,
+              0.790393736,
+              0.483621453,
+              0.800041039
+            ],
+            [
+              0.07748636,
+              0.806947966,
+              0.483692508,
+              0.816707337
+            ]
+          ]
+        },
+        {
+          "page": 4,
+          "text": "A sample item is ‘How well can you predict his/her feelings and emotions?’",
+          "boxes": [
+            [
+              0.869374886,
+              0.292632463,
+              0.9226026,
+              0.3018825
+            ],
+            [
+              0.516153744,
+              0.30890048,
+              0.896480796,
+              0.318547764
+            ]
+          ]
+        },
+        {
+          "page": 4,
+          "text": "Relationship satisfaction was assessed with seven items using the Relationship Assessment Scale (RAS; Hendrick, 1988).",
+          "boxes": [
+            [
+              0.672662069,
+              0.342292092,
+              0.922318482,
+              0.351542129
+            ],
+            [
+              0.515697116,
+              0.358448042,
+              0.922503041,
+              0.368207393
+            ],
+            [
+              0.516634366,
+              0.375001277,
+              0.552643842,
+              0.384393885
+            ]
+          ]
+        },
+        {
+          "page": 4,
+          "text": "A sample item is ‘To what extent has your relationship met your original expectations?’",
+          "boxes": [
+            [
+              0.803457079,
+              0.391666541,
+              0.922614391,
+              0.401201797
+            ],
+            [
+              0.515375779,
+              0.408331844,
+              0.897393438,
+              0.4178671
+            ]
+          ]
+        }
+      ],
+      "related_to": [
+        "study-one"
+      ]
+    },
+    {
+      "id": "study-one",
+      "role": "result",
+      "label": "Study 1 · Greater confidence accounted for part of the association",
+      "anchors": [
+        {
+          "page": 5,
+          "text": "The results of bootstrapping showed that the indirect effect of perceived general similarity on relationship satisfaction via attributional confidence was significant and small in size (β =.19, 95% BCCI = [0.138, 0.264]).",
+          "boxes": [
+            [
+              0.315202027,
+              0.550771835,
+              0.48407639,
+              0.5601339
+            ],
+            [
+              0.07687667,
+              0.567325071,
+              0.483626887,
+              0.576687136
+            ],
+            [
+              0.076756168,
+              0.583890516,
+              0.48328407,
+              0.593252581
+            ],
+            [
+              0.07687667,
+              0.600046465,
+              0.36526856,
+              0.610141978
+            ]
+          ]
+        },
+        {
+          "page": 5,
+          "text": "Study 1 provided preliminary support for the hypotheses that perceived general similarity positively predicted relationship satisfaction and attributional confidence and attributional confidence positively predicted relationship satisfaction.",
+          "boxes": [
+            [
+              0.093586038,
+              0.616996987,
+              0.483612994,
+              0.626246985
+            ],
+            [
+              0.076957004,
+              0.633550223,
+              0.483471243,
+              0.642912288
+            ],
+            [
+              0.077077499,
+              0.650103419,
+              0.484221268,
+              0.659353417
+            ],
+            [
+              0.077439003,
+              0.666656655,
+              0.282522294,
+              0.675906653
+            ]
+          ]
+        }
+      ],
+      "related_to": [
+        "hypothesis"
+      ]
+    },
+    {
+      "id": "extension",
+      "role": "objective",
+      "label": "Study 2 · Could one person’s perceptions predict the other’s satisfaction?",
+      "anchors": [
+        {
+          "page": 5,
+          "text": "Taking account of the interdependent nature of couples, Study 2 seeks to extend the previous findings at the dyadic level by examining the actor (i.e., one’s predictor on his or her own outcome variable) and partner effects (i.e., one’s predictor on the partner’s outcome variable).",
+          "boxes": [
+            [
+              0.357347871,
+              0.841114725,
+              0.483764691,
+              0.85047679
+            ],
+            [
+              0.077338771,
+              0.857667941,
+              0.483649291,
+              0.866917939
+            ],
+            [
+              0.076642549,
+              0.873823871,
+              0.483996517,
+              0.883583242
+            ],
+            [
+              0.076950493,
+              0.890377107,
+              0.483651085,
+              0.900024411
+            ],
+            [
+              0.076950493,
+              0.906930323,
+              0.317687211,
+              0.916577627
+            ]
+          ]
+        },
+        {
+          "page": 5,
+          "text": "H 5b. Perceived general similarity would positively predict the partner’s relationship satisfaction (paths B1 and B2 in Figure 3).",
+          "boxes": [
+            [
+              0.516262172,
+              0.707860097,
+              0.92320908,
+              0.717364772
+            ],
+            [
+              0.515766786,
+              0.724178999,
+              0.808186033,
+              0.733917988
+            ]
+          ]
+        }
+      ],
+      "related_to": [
+        "pair-results"
+      ]
+    },
+    {
+      "id": "pairing",
+      "role": "method",
+      "label": "Study 2 · Matching the partners’ survey responses",
+      "anchors": [
+        {
+          "page": 7,
+          "text": "Two hundred and twenty-seven unmarried opposite-gender couples were employed for the dyadic sample of Study 2, including 227 individuals in Study 1 and their partners who did not participate in Study 1.",
+          "boxes": [
+            [
+              0.076654546,
+              0.580938194,
+              0.483735008,
+              0.590300259
+            ],
+            [
+              0.076560825,
+              0.59749143,
+              0.483670925,
+              0.606853495
+            ],
+            [
+              0.076587605,
+              0.614044666,
+              0.484144677,
+              0.623294664
+            ],
+            [
+              0.077819386,
+              0.630791454,
+              0.08649674,
+              0.638177191
+            ]
+          ]
+        },
+        {
+          "page": 7,
+          "text": "A specific survey link was sent to participants individually via e-mail. Male and female participants were matched into dyads based on the e-mail addresses in the recruitment forms.",
+          "boxes": [
+            [
+              0.36241021,
+              0.696810785,
+              0.484083516,
+              0.706060783
+            ],
+            [
+              0.076559479,
+              0.713364021,
+              0.483654776,
+              0.722614019
+            ],
+            [
+              0.076760314,
+              0.729917237,
+              0.483507745,
+              0.739167235
+            ],
+            [
+              0.076760314,
+              0.746470473,
+              0.21069764,
+              0.754049763
+            ]
+          ]
+        },
+        {
+          "page": 7,
+          "text": "The scales used in Study 2 were the same as those used in Study 1.",
+          "boxes": [
+            [
+              0.076654546,
+              0.90565106,
+              0.483734957,
+              0.914901058
+            ]
+          ]
+        }
+      ],
+      "related_to": [
+        "design"
+      ]
+    },
+    {
+      "id": "pair-results",
+      "role": "result",
+      "label": "Study 2 · Which links extended to the other partner?",
+      "anchors": [
+        {
+          "page": 8,
+          "text": "The partner effects of perceived general similarity on relationship satisfaction (paths B1 and B2) and attributional confidence (paths D1 and D2) were non-significant. The partner effects of attributional confidence on relationship satisfaction were significant and in the small range (paths F1 and F2).",
+          "boxes": [
+            [
+              0.733979856,
+              0.808006479,
+              0.922093013,
+              0.817256477
+            ],
+            [
+              0.515617345,
+              0.824162389,
+              0.922083477,
+              0.83392176
+            ],
+            [
+              0.515898541,
+              0.840715615,
+              0.922603112,
+              0.850474986
+            ],
+            [
+              0.516260019,
+              0.857666157,
+              0.922245171,
+              0.866916155
+            ],
+            [
+              0.515376343,
+              0.873822067,
+              0.841995008,
+              0.883581438
+            ]
+          ]
+        },
+        {
+          "page": 10,
+          "text": "These results pointed out that people who deem their partners as similar to themselves would be more likely to perceive information as ample to predict their partner’s behaviours, which would be positively associated with their partner’s relationship satisfaction.",
+          "boxes": [
+            [
+              0.260596712,
+              0.763527562,
+              0.483756335,
+              0.77277756
+            ],
+            [
+              0.076560773,
+              0.780093007,
+              0.484195892,
+              0.789343005
+            ],
+            [
+              0.076761609,
+              0.796473032,
+              0.483676411,
+              0.805896221
+            ],
+            [
+              0.076560773,
+              0.813026268,
+              0.483867941,
+              0.822449457
+            ],
+            [
+              0.07688211,
+              0.829823999,
+              0.146392016,
+              0.837331984
+            ]
+          ]
+        }
+      ],
+      "related_to": [
+        "extension",
+        "boundary"
+      ]
+    },
+    {
+      "id": "boundary",
+      "role": "caveat",
+      "label": "Which couples and which conclusions do these findings cover?",
+      "anchors": [
+        {
+          "page": 10,
+          "text": "Second, the generalizability of current findings to same-sex or married couples remains unknown, as the sample in this study was comprised of opposite-gender unmarried couples.",
+          "boxes": [
+            [
+              0.688526466,
+              0.53534633,
+              0.922788594,
+              0.544708395
+            ],
+            [
+              0.515457395,
+              0.551899527,
+              0.922548565,
+              0.561261592
+            ],
+            [
+              0.515698397,
+              0.568452762,
+              0.922104394,
+              0.577814827
+            ],
+            [
+              0.515778732,
+              0.585005998,
+              0.562322606,
+              0.594255996
+            ]
+          ]
+        },
+        {
+          "page": 11,
+          "text": "Seventh, the cross-sectional design in our studies hampered causal inferences.",
+          "boxes": [
+            [
+              0.200017325,
+              0.344325292,
+              0.48373629,
+              0.353687357
+            ],
+            [
+              0.077445808,
+              0.360878528,
+              0.240493286,
+              0.370128526
+            ]
+          ]
+        }
+      ],
+      "related_to": [
+        "pair-results"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "gap-1",
+      "page": 1,
+      "box": [
+        0.353173566,
+        0.301440161,
+        0.912506426,
+        0.369340156
+      ],
+      "candidate_ids": [
+        "gap"
+      ]
+    },
+    {
+      "id": "concepts-1",
+      "page": 2,
+      "box": [
+        0.07688211,
+        0.278116874,
+        0.483753823,
+        0.320473382
+      ],
+      "candidate_ids": [
+        "concepts"
+      ]
+    },
+    {
+      "id": "concepts-2",
+      "page": 3,
+      "box": [
+        0.076949077,
+        0.145684514,
+        0.484254438,
+        0.204339542
+      ],
+      "candidate_ids": [
+        "concepts"
+      ]
+    },
+    {
+      "id": "concepts-3",
+      "page": 3,
+      "box": [
+        0.076766992,
+        0.576080655,
+        0.484195943,
+        0.63499036
+      ],
+      "candidate_ids": [
+        "concepts"
+      ]
+    },
+    {
+      "id": "design-1",
+      "page": 3,
+      "box": [
+        0.515576537,
+        0.311224204,
+        0.923018779,
+        0.386799172
+      ],
+      "candidate_ids": [
+        "design"
+      ]
+    },
+    {
+      "id": "design-2",
+      "page": 3,
+      "box": [
+        0.515576537,
+        0.394002552,
+        0.922595627,
+        0.469577521
+      ],
+      "candidate_ids": [
+        "design"
+      ]
+    },
+    {
+      "id": "hypothesis-1",
+      "page": 3,
+      "box": [
+        0.515470775,
+        0.824408894,
+        0.922642587,
+        0.850313994
+      ],
+      "candidate_ids": [
+        "hypothesis"
+      ]
+    },
+    {
+      "id": "measures-1",
+      "page": 4,
+      "box": [
+        0.07655953,
+        0.376929548,
+        0.483750131,
+        0.435951282
+      ],
+      "candidate_ids": [
+        "measures"
+      ]
+    },
+    {
+      "id": "measures-2",
+      "page": 4,
+      "box": [
+        0.076560876,
+        0.559035268,
+        0.483988212,
+        0.601137022
+      ],
+      "candidate_ids": [
+        "measures"
+      ]
+    },
+    {
+      "id": "measures-3",
+      "page": 4,
+      "box": [
+        0.198411064,
+        0.691181337,
+        0.453953101,
+        0.699045866
+      ],
+      "candidate_ids": [
+        "measures"
+      ]
+    },
+    {
+      "id": "measures-4",
+      "page": 4,
+      "box": [
+        0.076656244,
+        0.773839486,
+        0.484125401,
+        0.816707337
+      ],
+      "candidate_ids": [
+        "measures"
+      ]
+    },
+    {
+      "id": "measures-5",
+      "page": 4,
+      "box": [
+        0.516153744,
+        0.292632463,
+        0.9226026,
+        0.318547764
+      ],
+      "candidate_ids": [
+        "measures"
+      ]
+    },
+    {
+      "id": "measures-6",
+      "page": 4,
+      "box": [
+        0.515697116,
+        0.342292092,
+        0.922503041,
+        0.384393885
+      ],
+      "candidate_ids": [
+        "measures"
+      ]
+    },
+    {
+      "id": "measures-7",
+      "page": 4,
+      "box": [
+        0.515375779,
+        0.391666541,
+        0.922614391,
+        0.4178671
+      ],
+      "candidate_ids": [
+        "measures"
+      ]
+    },
+    {
+      "id": "study-one-1",
+      "page": 5,
+      "box": [
+        0.076756168,
+        0.550771835,
+        0.48407639,
+        0.610141978
+      ],
+      "candidate_ids": [
+        "study-one"
+      ]
+    },
+    {
+      "id": "study-one-2",
+      "page": 5,
+      "box": [
+        0.076957004,
+        0.616996987,
+        0.484221268,
+        0.675906653
+      ],
+      "candidate_ids": [
+        "study-one"
+      ]
+    },
+    {
+      "id": "extension-1",
+      "page": 5,
+      "box": [
+        0.076642549,
+        0.841114725,
+        0.483996517,
+        0.916577627
+      ],
+      "candidate_ids": [
+        "extension"
+      ]
+    },
+    {
+      "id": "extension-2",
+      "page": 5,
+      "box": [
+        0.515766786,
+        0.707860097,
+        0.92320908,
+        0.733917988
+      ],
+      "candidate_ids": [
+        "extension"
+      ]
+    },
+    {
+      "id": "pairing-1",
+      "page": 7,
+      "box": [
+        0.076560825,
+        0.580938194,
+        0.484144677,
+        0.638177191
+      ],
+      "candidate_ids": [
+        "pairing"
+      ]
+    },
+    {
+      "id": "pairing-2",
+      "page": 7,
+      "box": [
+        0.076559479,
+        0.696810785,
+        0.484083516,
+        0.754049763
+      ],
+      "candidate_ids": [
+        "pairing"
+      ]
+    },
+    {
+      "id": "pairing-3",
+      "page": 7,
+      "box": [
+        0.076654546,
+        0.90565106,
+        0.483734957,
+        0.914901058
+      ],
+      "candidate_ids": [
+        "pairing"
+      ]
+    },
+    {
+      "id": "pair-results-1",
+      "page": 8,
+      "box": [
+        0.515376343,
+        0.808006479,
+        0.922603112,
+        0.883581438
+      ],
+      "candidate_ids": [
+        "pair-results"
+      ]
+    },
+    {
+      "id": "pair-results-2",
+      "page": 10,
+      "box": [
+        0.076560773,
+        0.763527562,
+        0.484195892,
+        0.837331984
+      ],
+      "candidate_ids": [
+        "pair-results"
+      ]
+    },
+    {
+      "id": "boundary-1",
+      "page": 10,
+      "box": [
+        0.515457395,
+        0.53534633,
+        0.922788594,
+        0.594255996
+      ],
+      "candidate_ids": [
+        "boundary"
+      ]
+    },
+    {
+      "id": "boundary-2",
+      "page": 11,
+      "box": [
+        0.077445808,
+        0.344325292,
+        0.48373629,
+        0.370128526
+      ],
+      "candidate_ids": [
+        "boundary"
+      ]
+    }
+  ],
+  "pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "source": {
+    "sha256": "a7e9af58bd50336152cf35fb02514a3cd70b189a08653ac27b8ac4e0fba971cf",
+    "pages": 14,
+    "extractor": "PDFium per-glyph bounds"
+  },
+  "provenance": {
+    "skill": "academic-skimming/10"
+  },
+  "candidateOrder": "document"
+}

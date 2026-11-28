@@ -1,0 +1,776 @@
+{
+  "id": "anger",
+  "shortTitle": "Anger and Paper Disposal",
+  "opening": [
+    "task"
+  ],
+  "route": [
+    {
+      "id": "task",
+      "title": "From an insulting evaluation to disposing of the written reaction",
+      "context": [
+        "throw"
+      ]
+    },
+    {
+      "id": "prediction",
+      "title": "Would anger fall if the paper was shredded instead of thrown?",
+      "context": [
+        "matched",
+        "result-two"
+      ]
+    },
+    {
+      "id": "sample-one",
+      "title": "Experiment 1 · Who took part and whose responses counted?",
+      "context": []
+    },
+    {
+      "id": "measures",
+      "title": "How participants rated their anger before and after the insult",
+      "context": [
+        "result-one"
+      ]
+    },
+    {
+      "id": "throw",
+      "title": "Experiment 1 · Keeping the sheet or throwing it away",
+      "context": [
+        "result-one"
+      ]
+    },
+    {
+      "id": "result-one",
+      "title": "Experiment 1 · Anger returned to baseline only after disposal",
+      "context": [
+        "throw",
+        "matched"
+      ]
+    },
+    {
+      "id": "matched",
+      "title": "Experiment 2 · Keeping movement and distance comparable",
+      "context": [
+        "result-two"
+      ]
+    },
+    {
+      "id": "sample-two",
+      "title": "Experiment 2 · A separate sample of students and workers",
+      "context": []
+    },
+    {
+      "id": "result-two",
+      "title": "Experiment 2 · Shredding versus keeping the paper",
+      "context": [
+        "matched",
+        "scope"
+      ],
+      "visual": [
+        {
+          "label": "Figure 1 · Self-reported anger in both experiments",
+          "page": 4,
+          "box": [
+            0.2133464141003501,
+            0.06135267305927435,
+            0.9340205215731863,
+            0.325936075627395
+          ],
+          "note": "Both panels use the same three measurements and 1–6 scale. Compare the groups at the end: disposal means were 1.87 and 1.98, versus 2.64 and 2.75 for retention."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "Did the same pattern extend to negative feelings in general?",
+      "context": [
+        "result-two"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "task",
+      "role": "method",
+      "label": "From an insulting evaluation to disposing of the written reaction",
+      "anchors": [
+        {
+          "page": 1,
+          "text": "In this study, participants wrote brief opinions about social problems and received a handwritten, insulting comment consisting of low evaluations about their composition from a confederate. Then, the participants wrote the cause and their thoughts about the provocative event.",
+          "boxes": [
+            [
+              0.891286293,
+              0.357568239,
+              0.929808381,
+              0.365954389
+            ],
+            [
+              0.262539575,
+              0.371487646,
+              0.912333659,
+              0.382623163
+            ],
+            [
+              0.262494204,
+              0.385545059,
+              0.875585179,
+              0.396680576
+            ],
+            [
+              0.262857067,
+              0.399740557,
+              0.764279757,
+              0.410738028
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "text": "Half of the participants (disposal group) disposed of the paper in the trash can (Experiment 1) or in the shredder (Experiment 2), while the other half (retention group) kept it in a file on the desk.",
+          "boxes": [
+            [
+              0.769760429,
+              0.399602511,
+              0.918665453,
+              0.410599983
+            ],
+            [
+              0.262645389,
+              0.413659924,
+              0.917023497,
+              0.424795442
+            ],
+            [
+              0.262569796,
+              0.427717376,
+              0.702743832,
+              0.438852894
+            ]
+          ]
+        }
+      ],
+      "related_to": [
+        "throw"
+      ]
+    },
+    {
+      "id": "prediction",
+      "role": "objective",
+      "label": "Would anger fall if the paper was shredded instead of thrown?",
+      "anchors": [
+        {
+          "page": 2,
+          "text": "If the action of disposal is crucial to modifying emotions, anger would be reduced only in participants in Experiment 1 but not in Experiment 2, as predicted by the grounded separation procedure 29. Nevertheless, if anger was modified by the meaning of disposal, the subjective ratings of anger would be eliminated in both experiments.",
+          "boxes": [
+            [
+              0.899509812,
+              0.588716342,
+              0.930564558,
+              0.597033449
+            ],
+            [
+              0.262496563,
+              0.601496901,
+              0.931101931,
+              0.612632379
+            ],
+            [
+              0.263554903,
+              0.61427742,
+              0.751400851,
+              0.625412899
+            ],
+            [
+              0.752278324,
+              0.613698713,
+              0.76114262,
+              0.618551532
+            ],
+            [
+              0.762540395,
+              0.61428253,
+              0.930497707,
+              0.625418009
+            ],
+            [
+              0.262311927,
+              0.62706305,
+              0.930033748,
+              0.638198528
+            ]
+          ]
+        }
+      ],
+      "related_to": [
+        "matched",
+        "result-two"
+      ]
+    },
+    {
+      "id": "sample-one",
+      "role": "method",
+      "label": "Experiment 1 · Who took part and whose responses counted?",
+      "anchors": [
+        {
+          "page": 2,
+          "text": "A total of 57 students (women = 21, mean age = 21.11, SD = 1.05) from a local university participated in this experiment.",
+          "boxes": [
+            [
+              0.262206934,
+              0.731873847,
+              0.930574197,
+              0.743009364
+            ],
+            [
+              0.262509354,
+              0.745494148,
+              0.335934977,
+              0.755594342
+            ]
+          ]
+        },
+        {
+          "page": 2,
+          "text": "The data from seven participants were excluded from the final analysis because they correctly guessed the purpose of the experiment and they did not express induced anger by insult (subjective ratings of anger were lower or the same compared to those of the baseline), as was the case in a previous study36.",
+          "boxes": [
+            [
+              0.3417558,
+              0.744642879,
+              0.931256961,
+              0.755789903
+            ],
+            [
+              0.262388416,
+              0.757434906,
+              0.932363184,
+              0.768570423
+            ],
+            [
+              0.262539601,
+              0.770215445,
+              0.859938099,
+              0.781350962
+            ],
+            [
+              0.8600778,
+              0.769591899,
+              0.868779992,
+              0.774467128
+            ],
+            [
+              0.870005768,
+              0.777226267,
+              0.871699196,
+              0.778537681
+            ]
+          ]
+        }
+      ],
+      "related_to": []
+    },
+    {
+      "id": "measures",
+      "role": "method",
+      "label": "How participants rated their anger before and after the insult",
+      "anchors": [
+        {
+          "page": 2,
+          "text": "Angry feelings were assessed with five adjective items: angry, bothered, annoyed, hostile, and irritated.",
+          "boxes": [
+            [
+              0.262208087,
+              0.887804236,
+              0.890968135,
+              0.898939744
+            ]
+          ]
+        },
+        {
+          "page": 3,
+          "text": "In this experiment, participants’ subjective emotional states were measured at three time points (baseline, post-provocation, and post-writing).",
+          "boxes": [
+            [
+              0.262483823,
+              0.117456489,
+              0.929988941,
+              0.128592045
+            ],
+            [
+              0.262166331,
+              0.130237048,
+              0.453134942,
+              0.141372604
+            ]
+          ]
+        }
+      ],
+      "related_to": [
+        "result-one"
+      ]
+    },
+    {
+      "id": "throw",
+      "role": "method",
+      "label": "Experiment 1 · Keeping the sheet or throwing it away",
+      "anchors": [
+        {
+          "page": 3,
+          "text": "For the retention group, the paper was turned over, put in a clear plastic folder, and placed on the right side of the desk. The participants in the disposal group rolled up the paper into a crumpled ball, stood up, threw the paper into the trash can held by the experimenter, and sat back in the chair.",
+          "boxes": [
+            [
+              0.369314545,
+              0.360305749,
+              0.93055287,
+              0.371441228
+            ],
+            [
+              0.262162896,
+              0.373074762,
+              0.930845908,
+              0.384221747
+            ],
+            [
+              0.262344327,
+              0.385866828,
+              0.792164966,
+              0.397002306
+            ]
+          ]
+        }
+      ],
+      "related_to": [
+        "result-one"
+      ]
+    },
+    {
+      "id": "result-one",
+      "role": "result",
+      "label": "Experiment 1 · Anger returned to baseline only after disposal",
+      "anchors": [
+        {
+          "page": 4,
+          "text": "The provocation treatments evoked anger in both the groups similarly. Nevertheless, the retention group still showed significantly higher anger compared to levels at the baseline period, while the disposal group completely eliminated their anger after the disposal of the anger-written paper.",
+          "boxes": [
+            [
+              0.398881698,
+              0.689617957,
+              0.930631922,
+              0.700764981
+            ],
+            [
+              0.262403642,
+              0.702410003,
+              0.930142124,
+              0.713545521
+            ],
+            [
+              0.262161743,
+              0.715190523,
+              0.803040951,
+              0.72632604
+            ]
+          ]
+        }
+      ],
+      "related_to": [
+        "throw",
+        "matched"
+      ]
+    },
+    {
+      "id": "matched",
+      "role": "method",
+      "label": "Experiment 2 · Keeping movement and distance comparable",
+      "anchors": [
+        {
+          "page": 5,
+          "text": "Although we interpreted the meaning of the action as critical to neutralising anger, the physical distance between the participant and the paper or the action itself (i.e. embodied cognition) might have played a critical role.",
+          "boxes": [
+            [
+              0.301973049,
+              0.182309258,
+              0.93054723,
+              0.193444815
+            ],
+            [
+              0.262010405,
+              0.195089817,
+              0.930784593,
+              0.206225373
+            ],
+            [
+              0.262403489,
+              0.207870298,
+              0.287925938,
+              0.216187444
+            ]
+          ]
+        },
+        {
+          "page": 5,
+          "text": "Participants of retention group put the paper into a clear box on the desk, and the disposal group put the paper into the shredder. Thus, the distance between the participants and the paper and the type of action were matched between the two groups.",
+          "boxes": [
+            [
+              0.446024209,
+              0.258992454,
+              0.930507961,
+              0.270128011
+            ],
+            [
+              0.262479081,
+              0.271761545,
+              0.930897892,
+              0.282908569
+            ],
+            [
+              0.262161589,
+              0.284553494,
+              0.605605638,
+              0.29568905
+            ]
+          ]
+        }
+      ],
+      "related_to": [
+        "result-two"
+      ]
+    },
+    {
+      "id": "sample-two",
+      "role": "method",
+      "label": "Experiment 2 · A separate sample of students and workers",
+      "anchors": [
+        {
+          "page": 5,
+          "text": "A total of 48 participants (women = 24, mean age = 26.81, SD = 9.42) were participated through worker dispatching company and a local university. There was no overlap between the participants of the two experiments.",
+          "boxes": [
+            [
+              0.262206934,
+              0.427721316,
+              0.930039079,
+              0.438856794
+            ],
+            [
+              0.26238834,
+              0.440490329,
+              0.929983507,
+              0.451637314
+            ]
+          ]
+        },
+        {
+          "page": 5,
+          "text": "As in Experiment 1, the data of two participants were excluded from the final analysis because they correctly guessed the purpose of the experiment and did not express anger by insult (subjective ratings of anger were lower or the same as those at the baseline).",
+          "boxes": [
+            [
+              0.327565528,
+              0.517191429,
+              0.931317147,
+              0.528326907
+            ],
+            [
+              0.262475031,
+              0.529971949,
+              0.930663297,
+              0.541107427
+            ],
+            [
+              0.262036576,
+              0.542752468,
+              0.549265037,
+              0.552875637
+            ]
+          ]
+        }
+      ],
+      "related_to": []
+    },
+    {
+      "id": "result-two",
+      "role": "result",
+      "label": "Experiment 2 · Shredding versus keeping the paper",
+      "anchors": [
+        {
+          "page": 6,
+          "text": "Additionally, as was the result of Experiment1, the subjective ratings of the retention group in the post-writing period were significantly higher than those of the baseline period (p<0.05). Those of the disposal group in the post-writing period were eliminated to the baseline period (p>0.05).",
+          "boxes": [
+            [
+              0.282453905,
+              0.605765083,
+              0.930878923,
+              0.616900562
+            ],
+            [
+              0.262254893,
+              0.618534135,
+              0.930716102,
+              0.62968112
+            ],
+            [
+              0.262270017,
+              0.631326162,
+              0.669985098,
+              0.64246164
+            ]
+          ]
+        }
+      ],
+      "related_to": [
+        "matched",
+        "scope"
+      ]
+    },
+    {
+      "id": "scope",
+      "role": "caveat",
+      "label": "Did the same pattern extend to negative feelings in general?",
+      "anchors": [
+        {
+          "page": 8,
+          "text": "It should be mentioned that although provocation was effective in both the subjective anger score and the PANAS negative score, the revealed emotion regulation strategy in this study seemed specific to anger (as no significant interaction effect for the PANAS negative score was observed).",
+          "boxes": [
+            [
+              0.282632747,
+              0.090280249,
+              0.930545692,
+              0.101415805
+            ],
+            [
+              0.262509328,
+              0.103060807,
+              0.930362569,
+              0.114196364
+            ],
+            [
+              0.262524451,
+              0.115841288,
+              0.697955358,
+              0.126976844
+            ]
+          ]
+        }
+      ],
+      "related_to": [
+        "result-two"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "task-1",
+      "page": 1,
+      "box": [
+        0.262494204,
+        0.357568239,
+        0.929808381,
+        0.410738028
+      ],
+      "candidate_ids": [
+        "task"
+      ]
+    },
+    {
+      "id": "task-2",
+      "page": 1,
+      "box": [
+        0.262569796,
+        0.399602511,
+        0.918665453,
+        0.438852894
+      ],
+      "candidate_ids": [
+        "task"
+      ]
+    },
+    {
+      "id": "prediction-1",
+      "page": 2,
+      "box": [
+        0.262311927,
+        0.588716342,
+        0.931101931,
+        0.638198528
+      ],
+      "candidate_ids": [
+        "prediction"
+      ]
+    },
+    {
+      "id": "sample-one-1",
+      "page": 2,
+      "box": [
+        0.262206934,
+        0.731873847,
+        0.930574197,
+        0.755594342
+      ],
+      "candidate_ids": [
+        "sample-one"
+      ]
+    },
+    {
+      "id": "sample-one-2",
+      "page": 2,
+      "box": [
+        0.262388416,
+        0.744642879,
+        0.932363184,
+        0.781350962
+      ],
+      "candidate_ids": [
+        "sample-one"
+      ]
+    },
+    {
+      "id": "measures-1",
+      "page": 2,
+      "box": [
+        0.262208087,
+        0.887804236,
+        0.890968135,
+        0.898939744
+      ],
+      "candidate_ids": [
+        "measures"
+      ]
+    },
+    {
+      "id": "measures-2",
+      "page": 3,
+      "box": [
+        0.262166331,
+        0.117456489,
+        0.929988941,
+        0.141372604
+      ],
+      "candidate_ids": [
+        "measures"
+      ]
+    },
+    {
+      "id": "throw-1",
+      "page": 3,
+      "box": [
+        0.262162896,
+        0.360305749,
+        0.930845908,
+        0.397002306
+      ],
+      "candidate_ids": [
+        "throw"
+      ]
+    },
+    {
+      "id": "result-one-1",
+      "page": 4,
+      "box": [
+        0.262161743,
+        0.689617957,
+        0.930631922,
+        0.72632604
+      ],
+      "candidate_ids": [
+        "result-one"
+      ]
+    },
+    {
+      "id": "matched-1",
+      "page": 5,
+      "box": [
+        0.262010405,
+        0.182309258,
+        0.930784593,
+        0.216187444
+      ],
+      "candidate_ids": [
+        "matched"
+      ]
+    },
+    {
+      "id": "matched-2",
+      "page": 5,
+      "box": [
+        0.262161589,
+        0.258992454,
+        0.930897892,
+        0.29568905
+      ],
+      "candidate_ids": [
+        "matched"
+      ]
+    },
+    {
+      "id": "sample-two-1",
+      "page": 5,
+      "box": [
+        0.262206934,
+        0.427721316,
+        0.930039079,
+        0.451637314
+      ],
+      "candidate_ids": [
+        "sample-two"
+      ]
+    },
+    {
+      "id": "sample-two-2",
+      "page": 5,
+      "box": [
+        0.262036576,
+        0.517191429,
+        0.931317147,
+        0.552875637
+      ],
+      "candidate_ids": [
+        "sample-two"
+      ]
+    },
+    {
+      "id": "result-two-1",
+      "page": 6,
+      "box": [
+        0.262254893,
+        0.605765083,
+        0.930878923,
+        0.64246164
+      ],
+      "candidate_ids": [
+        "result-two"
+      ]
+    },
+    {
+      "id": "scope-1",
+      "page": 8,
+      "box": [
+        0.262509328,
+        0.090280249,
+        0.930545692,
+        0.126976844
+      ],
+      "candidate_ids": [
+        "scope"
+      ]
+    }
+  ],
+  "pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "source": {
+    "sha256": "206b47aa5fac05984b918b1e2bff8c27e9aa0efcb60a9d1c3a6eaa88f589c17c",
+    "pages": 10,
+    "extractor": "PDFium per-glyph bounds"
+  },
+  "provenance": {
+    "skill": "academic-skimming/10"
+  },
+  "candidateOrder": "document"
+}

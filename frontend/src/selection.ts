@@ -13,7 +13,7 @@ export function selectedIds(data: Manifest, state: Selection) {
   if (state.mode === 'focus') {
     for (const id of data.opening) ids.add(id);
     for (const stop of data.route) ids.add(stop.id);
-    if (state.stopIndex >= 0) {
+    if (!data.questions && state.stopIndex >= 0) {
       for (const id of data.route[state.stopIndex].context) ids.add(id);
     }
   } else {

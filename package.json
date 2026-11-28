@@ -13,8 +13,12 @@
     "prebuild": "npm run assets",
     "build": "npm run typecheck && vite build",
     "preview": "vite preview",
+    "preview:questions": "vite preview --outDir ../.local-baselines/study-v10-questions",
+    "preview:document": "vite preview --outDir ../.local-baselines/study-v10-document",
+    "preview:v7": "vite preview --outDir ../.local-baselines/study-v7",
+    "preview:v8": "vite preview --outDir ../.local-baselines/study-v8",
     "typecheck": "tsc --noEmit",
-    "test": "node research/phase-4/tests/selection.mjs && node research/phase-4/tests/sha256.mjs && node --test scripts/frontend/assets.test.mjs",
+    "test": "node --experimental-strip-types --test scripts/frontend/selection.test.mjs && node research/phase-4/tests/selection.mjs && node research/phase-4/tests/sha256.mjs && node --test scripts/frontend/assets.test.mjs",
     "test:browser": "node scripts/frontend/test-browser.mjs",
     "build:pages": "node scripts/frontend/prepare-assets.mjs --pages && npm run typecheck && vite build --mode pages"
   },

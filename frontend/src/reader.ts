@@ -1,6 +1,8 @@
 import {sha256} from '../../research/phase-4/web/sha256.mjs';
 import {LABELS, defaultState, selectedIds, blockChoices} from './selection';
 import {textStrokes} from './highlightGeometry';
+import {containsSource, firstSource} from './readingOrder';
+import {PassageNavigation, type PassageMotion} from './passageNavigation';
 import {TranslationPopup} from './translationPopup';
 import {clearTextInk, textInkBounds} from './textInk';
 import type {Box, Manifest, Mode, Paper, Role, Selection, Snapshot, VisualEvidence} from './types';
@@ -28,28 +30,31 @@ function position(node: HTMLElement, box: Box) {node.style.left = `${box[0]*100}
 async function json<T>(url: string): Promise<T> {const response = await fetch(url); if(!response.ok) throw new Error(`Could not load ${url} (${response.status})`); return response.json();}
 
 async function restorePassages(pdf: PdfDocument, manifest: Manifest) {
-  const byPage = new Map<number, Promise<string>>();
-  for (const candidate of manifest.candidates) {
-    for (const anchor of candidate.anchors) {
-      if (!anchor.text_range) continue;
-      if (!byPage.has(anchor.page)) {
-        byPage.set(anchor.page, pdf.getPage(anchor.page).then(page => page.getTextContent()).then(
-          ({items}) => items.map(item => 'str' in item ? item.str : '').join(' ').replace(/\s+/gu, ' ').trim()
-        ));
-      }
+  const anchors = manifest.candidates.flatMap(candidate => candidate.anchors).filter(anchor => anchor.text_range);
+  const pageNumbers = new Set(anchors.map(anchor => anchor.page));
+  const pages = new Map(await Promise.all([...pageNumbers].map(async number => {
+    const page = await pdf.getPage(number);
+    const {items} = await page.getTextContent();
+    const text = items.map(item => 'str' in item ? item.str : '').join(' ').replace(/\s+/gu, ' ').trim();
+    return [number, text] as const;
+  })));
+  for (const anchor of anchors) {
+    const [start, end] = anchor.text_range!;
+    const page = pages.get(anchor.page)!;
+    if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || start >= end || end > page.length) {
+      throw new Error('Saved passage location does not match the PDF text.');
     }
-  }
-  const text = new Map(await Promise.all([...byPage].map(async ([page, pending]) => [page, await pending] as const)));
-  for (const candidate of manifest.candidates) {
-    for (const anchor of candidate.anchors) {
-      if (!anchor.text_range) continue;
-      const [start, end] = anchor.text_range;
-      const page = text.get(anchor.page)!;
-      if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || start >= end || end > page.length) {
-        throw new Error('Saved passage location does not match the PDF text.');
+    let text = page.slice(start, end);
+    let boundary = text.length;
+    for (const [from, to, gap] of [...(anchor.text_spacing ?? [])].reverse()) {
+      if (!Number.isInteger(from) || !Number.isInteger(to) || from < 0 || from > to || to > boundary ||
+          /[\p{L}\p{N}]/u.test(gap) || /[\p{L}\p{N}]/u.test(text.slice(from, to))) {
+        throw new Error('Saved passage spacing does not match the PDF text.');
       }
-      anchor.text = page.slice(start, end);
+      text = text.slice(0, from) + gap + text.slice(to);
+      boundary = from;
     }
+    anchor.text = text;
   }
 }
 
@@ -66,10 +71,14 @@ export class Reader {
   private lifecycle = new AbortController();
   private zoom = 'auto';
   private lastAnchor = 0;
+  get anchorIndex() { return this.lastAnchor; }
   private resize?: ResizeObserver;
   private resizeTimer?: ReturnType<typeof setTimeout>;
   private sessions = new Map<string, {state: Selection; page: number; anchor: number}>();
-  constructor(private container: HTMLDivElement, private viewerElement: HTMLDivElement, private emit: (snapshot: Snapshot) => void) {}
+  private passageNavigation: PassageNavigation;
+  constructor(private container: HTMLDivElement, private viewerElement: HTMLDivElement, private emit: (snapshot: Snapshot) => void) {
+    this.passageNavigation = new PassageNavigation(container);
+  }
   private publish() {if(!this.disposed) this.emit({...this.snapshot});}
   private notify(status: string) {this.snapshot.status = status; this.publish();}
   private visible() {return selectedIds(this.snapshot.data!, this.snapshot.selection!);}
@@ -102,11 +111,15 @@ export class Reader {
         const canvas = view?.div.querySelector<HTMLCanvasElement>('.canvasWrapper > canvas');
         if (canvas) clearTextInk(canvas);
         this.overlay(event.pageNumber, true);
+        if (view) this.passageNavigation.rendered(view.div);
         this.renderMarkers();
       });
       eventBus.on('pagechanging', event => {this.snapshot.page = event.pageNumber; this.save(); this.publish();});
       eventBus.on('scalechanging', () => requestAnimationFrame(() => {if(this.snapshot.ready && !this.disposed) this.renderMarkers();}));
       this.container.addEventListener('scroll', this.updateViewport, {passive: true});
+      for (const type of ['wheel', 'pointerdown', 'touchstart', 'keydown']) {
+        this.container.addEventListener(type, this.passageNavigation.cancel, {passive: true, signal: this.lifecycle.signal});
+      }
       this.translations.listen(this.container, this.lifecycle.signal);
       this.resize = new ResizeObserver(() => {
         clearTimeout(this.resizeTimer);
@@ -114,7 +127,7 @@ export class Reader {
           if (!this.snapshot.ready || this.disposed) return;
           if (this.zoom === 'auto' || this.zoom === 'page-width') this.viewer.currentScaleValue = this.zoom;
           const active = this.snapshot.selection?.selected;
-          if (active && this.snapshot.selection?.mode === 'focus') this.scrollToAnchor(active, this.lastAnchor);
+          if (active && !this.passageNavigation.moving && this.snapshot.selection?.mode === 'focus') this.scrollToAnchor(active, this.lastAnchor);
           this.viewer.update();
           this.renderMarkers();
         }, 100);
@@ -129,10 +142,11 @@ export class Reader {
   }
   async openPaper(id: string) {
     if (id === this.snapshot.paper && this.snapshot.ready) return;
+    this.passageNavigation.cancel();
     this.save(); const token = ++this.generation;
     this.translations.setPassages({});
     this.pdf = undefined;
-    Object.assign(this.snapshot, {ready: false, data: null, selection: null, paper: id, original: '', page: 1, pages: 0});
+    Object.assign(this.snapshot, {ready: false, data: null, passagesZh: undefined, selection: null, paper: id, original: '', page: 1, pages: 0});
     this.container.scrollTop = 0; this.notify('Opening original PDF…');
     document.getElementById('markers')!.replaceChildren();
     const entry = this.snapshot.library.find(p => p.id === id); if(!entry) return;
@@ -142,6 +156,7 @@ export class Reader {
       if(token !== this.generation || this.disposed) return;
       const manifest = await json<Manifest>(entry.annotations);
       if (manifest.id !== entry.id || manifest.provenance?.skill !== entry.skill || (!manifest.route?.length || !manifest.opening?.length)) throw new Error('Guided annotations do not match the selected paper or skill version.');
+      manifest.questions = entry.questions;
       const response = await fetch(entry.pdf); if(!response.ok) throw new Error('Original PDF unavailable.');
       const bytes = await response.arrayBuffer();
       if(await sha256(bytes) !== manifest.source.sha256) throw new Error('Source fingerprint does not match saved highlights.');
@@ -154,7 +169,11 @@ export class Reader {
       Object.assign(this.snapshot, {data: manifest, selection: this.sessions.get(id)?.state || defaultState(), original: entry.pdf, pages: pdf.numPages});
       if (entry.translations) {
         void json<{passages: Record<string, string[]>}>(asset(entry.translations)).then(({passages}) => {
-          if (token === this.generation && !this.disposed) this.translations.setPassages(passages);
+          if (token === this.generation && !this.disposed) {
+            this.translations.setPassages(passages);
+            this.snapshot.passagesZh = passages;
+            this.publish();
+          }
         }).catch(() => {});
       }
       this.pdf = pdf;
@@ -162,13 +181,25 @@ export class Reader {
       history.replaceState(null, '', `?paper=${encodeURIComponent(id)}`); this.publish();
     } catch(error) {if(token === this.generation && !this.disposed) this.notify(`Unable to open paper: ${error instanceof Error ? error.message : String(error)}`);}
   }
-  change(update: (state: Selection, data: Manifest) => void) {if(!this.snapshot.ready) return; update(this.snapshot.selection!, this.snapshot.data!); this.refresh();}
+  change(update: (state: Selection, data: Manifest) => void) {if(!this.snapshot.ready) return; this.passageNavigation.cancel(); update(this.snapshot.selection!, this.snapshot.data!); this.refresh();}
   setMode(mode: Mode) {
     const state = this.snapshot.selection;
     if (mode === 'focus' && state && state.stopIndex >= 0) {
-      this.goToStop(state.stopIndex);
+      if (state.mode === mode) return;
+      const question = this.snapshot.data?.questions?.[state.stopIndex];
+      if (question && state.selected && containsSource(question, state.selected, this.lastAnchor)) {
+        state.mode = mode;
+        this.jumpTo(state.selected, this.lastAnchor);
+      } else this.goToStop(state.stopIndex);
     } else {
-      this.change(selection => {selection.mode = mode;});
+      this.change((selection, data) => {
+        selection.mode = mode;
+        const current = data.candidates.find(candidate => candidate.id === selection.selected);
+        if (mode === 'explore' && current &&
+          (!selection.enabled.has(current.role) || selection.overrides.get(current.id) === false)) {
+          selection.selected = null;
+        }
+      });
     }
   }
   toggle(role: Role) {this.change(state => {
@@ -180,15 +211,22 @@ export class Reader {
   reset() {this.change(state => {state.enabled = defaultState().enabled; state.overrides.clear();});}
   goToStop(index: number) {
     const {data, selection, ready} = this.snapshot;
-    const stop = data?.route[index];
-    if (!ready || !stop || !selection) return;
+    if (!ready || !data || !selection) return;
+    const first = data.questions ? data.questions[index]?.sources[0] : data.route[index]?.id;
+    if (!first) return;
     selection.stopIndex = index;
     selection.mode = 'focus';
-    this.jumpTo(stop.id);
+    if (data.questions) {
+      const [id, anchor] = firstSource(first);
+      selection.selected = null;
+      this.lastAnchor = anchor;
+      this.refresh();
+      this.scrollToAnchor(id, anchor);
+    } else this.jumpTo(...firstSource(first));
   }
   clearStop() {this.change(state => {state.stopIndex = -1; state.selected = null;});}
-  setZoom(value: string) {this.translations.close(); this.zoom = value; if(this.snapshot.ready) this.viewer.currentScaleValue = value;}
-  page(number: number) {if(this.snapshot.ready) {this.viewer.currentPageNumber = Math.max(1, Math.min(this.snapshot.pages, number || 1)); this.snapshot.page = this.viewer.currentPageNumber; this.publish();}}
+  setZoom(value: string) {this.passageNavigation.cancel(); this.translations.close(); this.zoom = value; if(this.snapshot.ready) this.viewer.currentScaleValue = value;}
+  page(number: number) {if(this.snapshot.ready) {this.passageNavigation.cancel(); this.viewer.currentPageNumber = Math.max(1, Math.min(this.snapshot.pages, number || 1)); this.snapshot.page = this.viewer.currentPageNumber; this.publish();}}
   private refresh() {
     this.translations.close();
     if(!this.snapshot.ready) return;
@@ -196,25 +234,31 @@ export class Reader {
     const count = this.visible().size;
     this.notify(count ? `${count} passage groups highlighted.` : 'Original PDF.');
   }
-  jumpTo(id: string, anchorIndex = 0) {
+  jumpTo(id: string, anchorIndex = 0, source: 'navigation' | 'guided-excerpt' = 'navigation') {
     const {data, selection, ready} = this.snapshot;
     if(!data || !selection || !ready) return;
     const candidate = data.candidates.find(c => c.id === id);
     const anchor = candidate?.anchors[anchorIndex];
     if(!candidate || !anchor) return;
+    if (selection.mode === 'focus' && data.questions) {
+      selection.stopIndex = data.questions.findIndex(question => containsSource(question, id, anchorIndex));
+    }
     selection.selected = id;
     this.lastAnchor = anchorIndex;
     this.refresh();
-    this.scrollToAnchor(id, anchorIndex);
+    const emphasize = source === 'guided-excerpt' && selection.mode === 'focus' && candidate.anchors.length > 1;
+    this.scrollToAnchor(id, anchorIndex, emphasize ? 'smooth-with-highlight' : 'smooth');
     this.notify(`${candidate.label} · PDF page ${anchor.page}.`);
   }
-  private scrollToAnchor(id: string, index: number) {
+  scrollToAnchor(id: string, index: number, motion: PassageMotion = 'instant') {
     const anchor = this.snapshot.data?.candidates.find(candidate => candidate.id === id)?.anchors[index];
     if (!anchor) return;
-    this.showPdfLocation(anchor.page, anchor.boxes[0]);
+    const page = this.viewer.getPageView(anchor.page - 1);
+    if (page && anchor.boxes.length) this.passageNavigation.go(page.div, id, index, anchor, motion);
   }
 
   showPdfLocation(number: number, box: Box) {
+    this.passageNavigation.cancel();
     if (!this.snapshot.ready) return;
     this.viewer.currentPageNumber = number;
     const page = this.viewer.getPageView(number - 1);
@@ -263,7 +307,8 @@ export class Reader {
     if (retainControls && canvas) canvas.dataset.renderedInk = 'true';
     const aspect = page.clientWidth ? page.clientHeight / page.clientWidth : 1;
     for (const stroke of textStrokes(candidates, pageNumber, primary, selection.selected, align)) {
-      const mark = make('span', undefined, `highlight stroke${stroke.focused ? ' focused' : ''}`);
+      const focused = stroke.focused && stroke.anchorIndex === this.lastAnchor;
+      const mark = make('span', undefined, `highlight stroke${focused ? ' focused' : ''}`);
       mark.dataset.candidate = stroke.id;
       mark.dataset.anchor = String(stroke.anchorIndex);
       mark.classList.toggle('stroke-start', stroke.start);
@@ -281,7 +326,7 @@ export class Reader {
       for (const [index, anchor] of candidate.anchors.entries()) {
         if (!anchor.region || anchor.page !== pageNumber) continue;
         for (const box of anchor.boxes) {
-          const mark = make('span', undefined, `highlight region${selection.selected === candidate.id ? ' focused' : ''}`);
+          const mark = make('span', undefined, `highlight region${selection.selected === candidate.id && index === this.lastAnchor ? ' focused' : ''}`);
           mark.dataset.candidate = candidate.id;
           mark.dataset.anchor = String(index);
           color(mark, candidate.role);
@@ -311,5 +356,5 @@ export class Reader {
     } this.updateViewport();
   }
   private updateViewport = () => {const marker = document.getElementById('viewport-marker'); if(!marker) return; marker.style.top = `${100*this.container.scrollTop/this.container.scrollHeight}%`; marker.style.height = `${Math.min(100, 100*this.container.clientHeight/this.container.scrollHeight)}%`;};
-  dispose() {this.disposed = true; this.lifecycle.abort(); this.translations.close(); this.generation++; this.resize?.disconnect(); clearTimeout(this.resizeTimer); this.container.removeEventListener('scroll', this.updateViewport); this.viewer?.setDocument(null); this.links?.setDocument(null); void this.loadingTask?.destroy();}
+  dispose() {this.passageNavigation.cancel(); this.disposed = true; this.lifecycle.abort(); this.translations.close(); this.generation++; this.resize?.disconnect(); clearTimeout(this.resizeTimer); this.container.removeEventListener('scroll', this.updateViewport); this.viewer?.setDocument(null); this.links?.setDocument(null); void this.loadingTask?.destroy();}
 }

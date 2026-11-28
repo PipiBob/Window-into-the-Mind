@@ -3,4 +3,5 @@ research/semantic-guided-skimming/*-annotations.json text eol=lf
 research/semantic-guided-skimming/ethereum-references.json text eol=lf
 research/finding-evidence-refinement/*-annotations*.json text eol=lf
 research/finding-evidence-refinement/*-references.json text eol=lf
+research/skimming-reassessment/v10/*.json text eol=lf
 *.pdf -text

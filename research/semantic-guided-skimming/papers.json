@@ -15,11 +15,121 @@
         "sha256": "75dd161fa2e4d3aa420ea586fbde4c57d46cc2535b3742f77a93f85b81df0145",
         "skill": "academic-skimming/7"
       },
+      "development_guide": {
+        "path": "research/skimming-reassessment/v10/ethereum-annotations.json",
+        "sha256": "3f016c69c28a88085df766fa80c1881ba027984d0a424aae538103166931d959",
+        "skill": "academic-skimming/10",
+        "questions": [
+          {
+            "title": "Which projects and events did the researchers compare?",
+            "sources": [
+              "scope",
+              "sample",
+              "events"
+            ]
+          },
+          {
+            "sources": [
+              [
+                "questions",
+                0,
+                "Original research question"
+              ],
+              [
+                "metrics",
+                0,
+                "Three activity measures"
+              ],
+              "window"
+            ],
+            "title": "How long did changes in developer activity last?"
+          },
+          {
+            "sources": [
+              [
+                "questions",
+                1,
+                "Original research question"
+              ],
+              [
+                "metrics",
+                1,
+                "Commit counts before and after each event"
+              ],
+              "commits",
+              [
+                "limits",
+                1,
+                "Other events happening at the same time"
+              ]
+            ],
+            "title": "When did developers change how much code they committed?"
+          },
+          {
+            "sources": [
+              [
+                "questions",
+                2,
+                "Original research question"
+              ],
+              "issue-method",
+              "resolution",
+              "issue-result"
+            ],
+            "title": "How did issue-closing times change around major events?"
+          },
+          {
+            "sources": [
+              [
+                "questions",
+                3,
+                "Original research question"
+              ],
+              "network-method",
+              "network-result",
+              [
+                "limits",
+                0,
+                "Contributions missing from GitHub records"
+              ]
+            ],
+            "title": "Did major events change who worked together?"
+          }
+        ],
+        "labelsZh": {
+          "Ten years of developer activity around Ethereum events": "十年间重大事件前后的开发活动",
+          "Four questions about timing, commits, issues and collaboration": "四个研究问题",
+          "Why these repositories and which records were collected": "仓库选择依据与数据来源",
+          "How the authors chose major events": "重大事件的选择标准",
+          "Which activities could be compared across repositories?": "不同仓库的活动指标",
+          "How shared issue discussions became a collaboration network": "从共同讨论议题到合作网络",
+          "RQ1 · Why compare the 90 days on either side?": "为什么比较事件前后各 90 天",
+          "RQ2 · Commit activity peaked at different times": "代码提交高峰出现的时间",
+          "RQ3 · How issues still open at the end were counted": "如何计入尚未关闭的议题",
+          "How quickly repositories closed issues": "各仓库关闭议题的速度",
+          "RQ3 · Event-related changes varied by repository": "各仓库在事件前后的差异",
+          "RQ4 · Technical upgrades strengthened small collaborative groups": "技术升级与小团队合作",
+          "What these GitHub records can and cannot show": "GitHub 记录能反映什么",
+          "Which projects and events did the researchers compare?": "研究者比较了哪些项目和事件？",
+          "How long did changes in developer activity last?": "开发活动的变化持续了多久？",
+          "When did developers change how much code they committed?": "开发者在什么时候改变了代码提交量？",
+          "How did issue-closing times change around major events?": "重大事件前后，议题关闭所需的时间有何变化？",
+          "Did major events change who worked together?": "重大事件改变了开发者之间的合作关系吗？",
+          "Original research question": "原文研究问题",
+          "Three activity measures": "三项活动指标",
+          "Commit counts before and after each event": "事件前后的代码提交量",
+          "Other events happening at the same time": "同期其他事件的影响",
+          "Contributions missing from GitHub records": "GitHub 记录未涵盖的贡献",
+          "Three developers form a triangle when each pair has commented on at least one issue together.": "三名开发者中，每两人都至少共同评论过一个议题，就构成一个三角形。",
+          "Figure 8 · MetaMask issues around the Crypto Boom": "图 8 · 加密货币热潮前后的 MetaMask 议题",
+          "Compare the pre- and post-event curves for this repository. A higher survival curve means more issues are still open at that time. This is one example, not a common direction across repositories.": "曲线越高，表示到该时间仍未关闭的议题比例越大。这里展示的是一个仓库的例子，各仓库的变化方向并不一致。"
+        }
+      },
       "remote_pdf": "https://arxiv.org/pdf/2502.05054v1",
       "remote_guide": {
-        "path": "research/finding-evidence-refinement/ethereum-public-references.json",
-        "sha256": "c52b0c2fb99f72d8a5201781d17e5186a431a16e20f553497c9b2887f8e223ca",
-        "skill": "academic-skimming/7"
+        "path": "research/skimming-reassessment/v10/ethereum-public-references.json",
+        "sha256": "81396f9993666a7e89541eafdb9286900cc97dd54db7080431923ce4ec926da8",
+        "skill": "academic-skimming/10"
       }
     },
     {
@@ -37,6 +147,49 @@
         "path": "research/finding-evidence-refinement/anger-final-annotations.json",
         "sha256": "bd0392b82fbf7c5e5bb8ccbe32787530b55b975f5ef82847561e494aeba56e83",
         "skill": "academic-skimming/7"
+      },
+      "development_guide": {
+        "path": "research/skimming-reassessment/v10/anger-annotations.json",
+        "sha256": "065c5767614745f65d291b87b13a499ba80686bc7470a5628dd8a43ecea5cf87",
+        "skill": "academic-skimming/10",
+        "questions": [
+          {
+            "title": "Does throwing away a written reaction to an insult reduce anger?",
+            "sources": [
+              "task",
+              "sample-one",
+              "measures",
+              "throw",
+              "result-one"
+            ]
+          },
+          {
+            "title": "Does shredding the paper work when the movements are matched?",
+            "sources": [
+              "matched",
+              "prediction",
+              "sample-two",
+              "result-two",
+              "scope"
+            ]
+          }
+        ],
+        "labelsZh": {
+          "From an insulting evaluation to disposing of the written reaction": "从受到批评到处理写下的感受",
+          "Would anger fall if the paper was shredded instead of thrown?": "碎纸与扔纸的不同预测",
+          "Experiment 1 · Who took part and whose responses counted?": "实验一的参与者与筛选标准",
+          "How participants rated their anger before and after the insult": "受辱前后的愤怒自评",
+          "Experiment 1 · Keeping the sheet or throwing it away": "实验一：保留或扔掉纸张",
+          "Experiment 1 · Anger returned to baseline only after disposal": "实验一：丢弃组的愤怒回到初始水平",
+          "Experiment 2 · Keeping movement and distance comparable": "实验二：控制动作和距离",
+          "Experiment 2 · A separate sample of students and workers": "实验二：另一批学生和工作者",
+          "Experiment 2 · Shredding versus keeping the paper": "实验二：碎纸与保留纸张的结果",
+          "Did the same pattern extend to negative feelings in general?": "这种变化是否也见于一般负面情绪",
+          "Does throwing away a written reaction to an insult reduce anger?": "把受辱后的感受写下来再扔掉，能减轻愤怒吗？",
+          "Does shredding the paper work when the movements are matched?": "两组的动作相近时，碎纸还能减轻愤怒吗？",
+          "Figure 1 · Self-reported anger in both experiments": "图 1 · 两次实验中的愤怒自评",
+          "Both panels use the same three measurements and 1–6 scale. Compare the groups at the end: disposal means were 1.87 and 1.98, versus 2.64 and 2.75 for retention.": "两幅图都使用相同的三个测量时间点和 1 至 6 分量表。最后一次测量中，两次实验的丢弃组均值分别为 1.87 和 1.98，保留组分别为 2.64 和 2.75。"
+        }
       }
     },
     {
@@ -53,6 +206,55 @@
         "path": "research/finding-evidence-refinement/similarity-annotations.json",
         "sha256": "bb44b5d110becb3cfa19fb05a794e6cfdd2507aeca90291df1a02328fd321a67",
         "skill": "academic-skimming/7"
+      },
+      "development_guide": {
+        "path": "research/skimming-reassessment/v10/similarity-annotations.json",
+        "sha256": "0ffc3878cf192fafec0e22a51f1243004b9691bec13a380a19a735871e551a57",
+        "skill": "academic-skimming/10",
+        "questions": [
+          {
+            "title": "What does it mean to feel similar to a partner and able to predict their behaviour?",
+            "sources": [
+              "gap",
+              "concepts"
+            ]
+          },
+          {
+            "title": "Does confidence about a partner help explain one’s own satisfaction?",
+            "sources": [
+              "hypothesis",
+              "design",
+              "measures",
+              "study-one"
+            ]
+          },
+          {
+            "title": "Does that link extend to the other partner’s satisfaction?",
+            "sources": [
+              "extension",
+              "pairing",
+              "pair-results",
+              "boundary"
+            ]
+          }
+        ],
+        "labelsZh": {
+          "Whose perception of similarity matters?": "谁感到相似，和谁的满意度有关",
+          "Feeling similar and feeling able to predict a partner": "相似感与预测伴侣行为的把握",
+          "Why study individuals and then couples?": "为什么先研究个人再研究伴侣",
+          "Study 1 · Could confidence explain the link to satisfaction?": "研究一：归因信心的作用",
+          "Study 1 · Who answered the survey and what did they rate?": "研究一：调查对象和问卷题项",
+          "Study 1 · Greater confidence accounted for part of the association": "研究一：归因信心解释了部分关联",
+          "Study 2 · Could one person’s perceptions predict the other’s satisfaction?": "研究二：从本人到伴侣的结果",
+          "Study 2 · Matching the partners’ survey responses": "研究二：如何配对两人的问卷",
+          "Study 2 · Which links extended to the other partner?": "研究二：哪些联系延伸到了伴侣",
+          "Which couples and which conclusions do these findings cover?": "适用人群与因果推断的局限",
+          "What does it mean to feel similar to a partner and able to predict their behaviour?": "觉得自己和伴侣相似、能预测对方的行为，分别是什么意思？",
+          "Does confidence about a partner help explain one’s own satisfaction?": "对预测伴侣行为的把握，能解释自己的关系满意度吗？",
+          "Does that link extend to the other partner’s satisfaction?": "这种联系也体现在另一方的关系满意度上吗？",
+          "Table 4 · The four indirect paths": "表 4 · 四条间接路径",
+          "PGS = perceived general similarity, AC = attributional confidence, RS = relationship satisfaction. The first and last rows show the paths through the reporting person’s confidence (β = .20 and .09). The middle two rows use the other person’s confidence and their intervals include zero.": "PGS 表示总体相似感，AC 表示归因信心，RS 表示关系满意度。第一行和最后一行的路径经过报告者本人的归因信心（β = .20 和 .09）。中间两行经过伴侣的归因信心，区间均包含零。"
+        }
       }
     }
   ]
